@@ -1,0 +1,28 @@
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: wordpress-rs
+  namespace: test-ns
+  labels:
+    author: intelliqit
+    app: website
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: website
+  template:
+    metadata:
+      name: wordpress-pod
+      labels:
+        app: website
+
+    spec:
+      containers:
+        - name: mywordpress
+          image: wordpress
+          ports:
+            - containerPort: 80
+              hostPort: 8080
+...
